@@ -1,0 +1,17 @@
+{
+  "cookies_file": "cookies.json",
+  "output_dir": "downloads",
+  "quality": "best",
+  "prefer": "mp4",
+  "template": "{course_title}/{chapter_index:02d} - {chapter_title}/{lecture_index:03d} - {title}",
+  "concurrent_lectures": 5,
+  "subtitles": true,
+  "embed_subtitles": false,
+  "force": false,
+  "resume": true,
+  "skip_existing": true,
+  "archive_file": "downloaded.txt",
+  "ffmpeg_path": null,
+  "timeout": 30,
+  "retries": 3
+}

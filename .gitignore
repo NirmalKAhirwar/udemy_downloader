@@ -1,0 +1,9 @@
+cookies.json
+downloads/
+downloaded.txt
+gui_settings.json
+__pycache__/
+*.pyc
+*.part
+.playlists/
+.venv/
