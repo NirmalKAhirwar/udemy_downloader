@@ -7,7 +7,7 @@ import queue
 import threading
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, ttk
+from tkinter import filedialog, font as tkfont, ttk
 from typing import Optional
 from urllib.parse import urlparse
 
@@ -62,12 +62,22 @@ ACCENT_PRESSED = "#6353d6"
 OK = "#43d9a3"
 ERROR = "#ff6b81"
 INFO = "#6cc7ff"
-FONT = ("Segoe UI", 10)
-FONT_SMALL = ("Segoe UI", 9)
-FONT_BOLD = ("Segoe UI", 10, "bold")
-FONT_TITLE = ("Segoe UI", 16, "bold")
-FONT_SUBTITLE = ("Segoe UI", 9)
+FONT = ("TkDefaultFont", 10)
+FONT_SMALL = ("TkDefaultFont", 9)
+FONT_BOLD = ("TkDefaultFont", 10, "bold")
+FONT_TITLE = ("TkDefaultFont", 16, "bold")
+FONT_SUBTITLE = ("TkDefaultFont", 9)
 MAX_ROWS = 5
+
+
+def _make_fonts() -> tuple[tkfont.Font, ...]:
+    base = tkfont.nametofont("TkDefaultFont")
+    fonts = []
+    for size, weight in ((10, "normal"), (9, "normal"), (10, "bold"), (16, "bold"), (9, "normal")):
+        font = base.copy()
+        font.configure(size=size, weight=weight)
+        fonts.append(font)
+    return tuple(fonts)
 
 
 def load_settings() -> dict:
@@ -99,6 +109,9 @@ def enrolled_course_url(course: EnrolledCourse, domain: str) -> str:
 
 
 def apply_dark_theme(root: tk.Tk) -> None:
+    global FONT, FONT_SMALL, FONT_BOLD, FONT_TITLE, FONT_SUBTITLE
+    FONT, FONT_SMALL, FONT_BOLD, FONT_TITLE, FONT_SUBTITLE = _make_fonts()
+
     style = ttk.Style(root)
     try:
         style.theme_use("clam")
@@ -108,6 +121,7 @@ def apply_dark_theme(root: tk.Tk) -> None:
     root.configure(bg=BG)
     root.option_add("*Background", BG)
     root.option_add("*Foreground", FG)
+    root.option_add("*Font", FONT)
     root.option_add("*TCombobox*Listbox.background", ENTRY_BG)
     root.option_add("*TCombobox*Listbox.foreground", FG)
     root.option_add("*TCombobox*Listbox.selectBackground", ACCENT)

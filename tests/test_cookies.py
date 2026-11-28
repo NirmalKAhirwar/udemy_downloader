@@ -52,9 +52,9 @@ class CookieTests(unittest.TestCase):
         self.assertIn("client_id", text)
 
     def test_resolve_cookie_path_from_folder(self):
-        self.assertEqual(resolve_cookie_path(str(self.path)), self.path)
+        self.assertEqual(resolve_cookie_path(str(self.path)), self.path.resolve())
         resolved = resolve_cookie_path(self.temp.name)
-        self.assertEqual(resolved, self.path)
+        self.assertEqual(resolved, self.path.resolve())
 
     def test_empty_cookie_folder_is_rejected(self):
         with tempfile.TemporaryDirectory() as empty:
